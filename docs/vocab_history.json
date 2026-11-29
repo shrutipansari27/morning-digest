@@ -1,11 +1,4 @@
 {
-  "2026-08-30": [
-    "Contango vs Backwardation",
-    "Perpetual Futures (Perps)",
-    "Alpha Decay",
-    "Sharpe Ratio",
-    "Impermanent Loss"
-  ],
   "2026-08-31": [
     "UCITS",
     "T+1 Settlement",
@@ -635,5 +628,12 @@
     "Sharpe Ratio",
     "Prime of Prime (PoP)",
     "Regulatory Capital / CET1"
+  ],
+  "2026-11-29": [
+    "Embedded Finance",
+    "Payment for Order Flow (PFOF)",
+    "Alpha Decay",
+    "Repo Rate",
+    "AUM \u2013 Assets Under Management"
   ]
 }
