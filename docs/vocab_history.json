@@ -1,11 +1,4 @@
 {
-  "2026-08-31": [
-    "UCITS",
-    "T+1 Settlement",
-    "Prime Brokerage",
-    "Stress Testing / DFAST",
-    "Dispersion Trading"
-  ],
   "2026-09-01": [
     "UCITS",
     "MEV \u2013 Maximal Extractable Value",
@@ -635,5 +628,12 @@
     "Alpha Decay",
     "Repo Rate",
     "AUM \u2013 Assets Under Management"
+  ],
+  "2026-11-30": [
+    "Embedded Finance",
+    "Dark Pool",
+    "Market Microstructure",
+    "Dispersion Trading",
+    "Collateral Management"
   ]
 }
