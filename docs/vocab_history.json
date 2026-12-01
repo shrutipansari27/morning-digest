@@ -1,11 +1,4 @@
 {
-  "2026-09-01": [
-    "UCITS",
-    "MEV \u2013 Maximal Extractable Value",
-    "Sharpe Ratio",
-    "Liquidity Pool (DeFi)",
-    "Regulatory Capital / CET1"
-  ],
   "2026-09-02": [
     "Implied Volatility Surface",
     "ISO 20022",
@@ -635,5 +628,12 @@
     "Market Microstructure",
     "Dispersion Trading",
     "Collateral Management"
+  ],
+  "2026-12-01": [
+    "Securities Lending",
+    "Repo / Reverse Repo",
+    "Liquidity Coverage Ratio (LCR)",
+    "Drawdown",
+    "AUM \u2013 Assets Under Management"
   ]
 }
