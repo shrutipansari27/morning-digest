@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Digest — Thursday, 03 December 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-hover: 0 6px 20px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06);
+      --radius: 12px;
+      --section-color: #64748B;
+      --section-color-bg: #F8FAFC;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-logo {
+      width: 34px;
+      height: 34px;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .header-title { font-size: 19px; font-weight: 700; color: #0F172A; letter-spacing: -0.4px; }
+    .header-date { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Navigation */
+    nav {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 69px;
+      z-index: 99;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-inner a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 13px 14px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-inner a:hover {
+      color: #0F172A;
+      border-bottom-color: #CBD5E1;
+    }
+
+    /* Main */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+    }
+
+    /* Section */
+    .section-block {
+      margin-bottom: 52px;
+      scroll-margin-top: 120px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title { font-size: 18px; font-weight: 700; color: #0F172A; letter-spacing: -0.3px; padding-left: 12px; border-left: 3px solid var(--section-color); }
+    .section-count {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* Subsections */
+    .subsection { margin-bottom: 28px; }
+    .subsection-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .card-source {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.45;
+      display: block;
+    }
+    .card:hover .card-title { color: var(--section-color); }
+    .card-summary {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .card-read-more {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--section-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+    .card:hover .card-read-more { opacity: 1; }
+    .empty-state { color: var(--text-muted); font-size: 14px; padding: 16px 0; }
+
+    /* Vocabulary */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .vocab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--section-color);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+    }
+    .vocab-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--section-color);
+      margin-bottom: 8px;
+    }
+    .vocab-term { font-size: 17px; font-weight: 700; color: #0F172A; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .vocab-definition { font-size: 13.5px; color: var(--text-secondary); line-height: 1.75; }
+
+    /* Footer */
+    footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 22px 24px;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Article Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(2px);
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 40px 44px 36px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.10);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+      padding: 4px;
+      border-radius: 4px;
+      transition: color 0.15s;
+    }
+    .modal-close:hover { color: #0F172A; }
+    .modal-source {
+      display: inline-flex;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.45;
+      margin-bottom: 20px;
+      letter-spacing: -0.3px;
+    }
+    .modal-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 20px;
+    }
+    .modal-summary {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 11px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .modal-link:hover { background: #1E293B; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      header { padding: 12px 16px; }
+      nav { top: 61px; }
+      main { padding: 24px 16px 40px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .vocab-card { padding: 20px; }
+      .section-title { font-size: 17px; }
+      .modal-content { padding: 28px 20px 24px; }
+      .modal-title { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">MD</div>
+      <div>
+        <div class="header-title">Morning Digest</div>
+        <div class="header-date">Thursday, 03 December 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#key-announcements">⚡ Key Announcements</a>
+      <a href="#wealth">Wealth</a>
+      <a href="#trade">Trade</a>
+      <a href="#ai">AI</a>
+      <a href="#companies">Companies</a>
+      <a href="#product">Product</a>
+      <a href="#vocabulary">Vocabulary</a>
+    </div>
+  </nav>
+
+  <main>
+    
+      <section class="section-block alert-section" id="key-announcements"
+               style="--section-color:#D97706; --section-color-bg:#FFFBEB;">
+        <div class="section-header">
+          <h2 class="section-title">⚡ Key Announcements</h2>
+          <span class="section-count">2 items</span>
+        </div>
+        <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Gold price prediction: How US Fed FOMC meeting outcome will impact precious metal rates? Right time to buy now?"
+              data-source="LiveMint Markets"
+              data-summary="ITMCX Vaamanaa SethiPublished2 Dec 2026, 08:36 PM ISTPrefer Liveminton GoogleGold price prediction: After a record rally, gold prices witnessed a sharp crash followed by a recovery in November 2026, led by expectations of further US Federal Reserve rate hikes, a stronger dollar and elevated bond yields."
+              data-link="https://www.livemint.com/market/stock-market-news/gold-price-prediction-how-us-fed-fomc-meeting-outcome-will-impact-precious-metal-rates-right-time-to-buy-now-11796222058625.html">
+              <span class="card-source">LiveMint Markets</span>
+              <span class="card-title">Gold price prediction: How US Fed FOMC meeting outcome will impact precious metal rates? Right time to buy now?</span>
+              <p class="card-summary">ITMCX Vaamanaa SethiPublished2 Dec 2026, 08:36 PM ISTPrefer Liveminton GoogleGold price prediction: After a record rally, gold prices witnessed a sharp crash followed by a recovery in November 2026, led by expectations of further US Federal Reserve rate hikes, a stronger dollar and elevated bond yields.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Bitcoin Slips Below $60K as Extreme Fear Persists and Fed Rate Hike Looms"
+              data-source="Decrypt"
+              data-summary="Bitcoin fell back below $60,000 on Wednesday, erasing much of Tuesday&#x27;s recovery as investors continue to grapple with the prospect of higher interest rates and a lack of sustained demand for the cryptocurrency. The world&#x27;s largest cryptocurrency was trading at around $59,571, down 2.44% today."
+              data-link="https://decrypt.co/384419/bitcoin-price-slips-extreme-fear-persists-fed-rate-hike-looms">
+              <span class="card-source">Decrypt</span>
+              <span class="card-title">Bitcoin Slips Below $60K as Extreme Fear Persists and Fed Rate Hike Looms</span>
+              <p class="card-summary">Bitcoin fell back below $60,000 on Wednesday, erasing much of Tuesday&#x27;s recovery as investors continue to grapple with the prospect of higher interest rates and a lack of sustained demand for the cryptocurrency. The world&#x27;s largest cryptocurrency was trading at around $59,571, down 2.44% today.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+      </section>
+      <section class="section-block" id="wealth" style="--section-color:#10B981; --section-color-bg:#ECFDF5;">
+        <div class="section-header">
+          <h2 class="section-title">Wealth</h2>
+          <span class="section-count">8 articles</span>
+        </div>
+        
+          <div class="subsection">
+            <h3 class="subsection-title">Wealth Management</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Lowest home loan interest rates ahead of RBI MPC meeting on December 4: Check cheapest offers from SBI, HDFC Bank, BoB and other banks"
+              data-source="ET Wealth"
+              data-summary="ET Wealth reports: Lowest home loan interest rates ahead of RBI MPC meeting on December 4: Check cheapest offers from SBI, HDFC Bank, BoB and other banks."
+              data-link="https://economictimes.indiatimes.com/wealth/borrow/lowest-home-loan-interest-rates-ahead-of-rbi-mpc-meeting-on-december-4-check-cheapest-offers-from-sbi-hdfc-bank-bob-and-other-banks/slideshow/136375224.cms">
+              <span class="card-source">ET Wealth</span>
+              <span class="card-title">Lowest home loan interest rates ahead of RBI MPC meeting on December 4: Check cheapest offers from SBI, HDFC Bank, BoB and other banks</span>
+              <p class="card-summary">ET Wealth reports: Lowest home loan interest rates ahead of RBI MPC meeting on December 4: Check cheapest offers from SBI, HDFC Bank, BoB and other banks.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Gold rate today, December 2, 2026: Check rates in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, Malabar Gold &amp; Diamonds and Kalyan Jewellers"
+              data-source="ET Wealth"
+              data-summary="ET Wealth reports: Gold rate today, December 2, 2026: Check rates in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, Malabar Gold &amp; Diamonds and Kalyan Jewellers."
+              data-link="https://economictimes.indiatimes.com/wealth/invest/gold-rate-today-december-2-2026-check-rates-in-delhi-hyderabad-chennai-bengaluru-at-ibja-tanishq-joyalukkas-malabar-gold-diamonds-and-kalyan-jewellers/slideshow/136372024.cms">
+              <span class="card-source">ET Wealth</span>
+              <span class="card-title">Gold rate today, December 2, 2026: Check rates in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, Malabar Gold &amp; Diamonds and Kalyan Jewellers</span>
+              <p class="card-summary">ET Wealth reports: Gold rate today, December 2, 2026: Check rates in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, Malabar Gold &amp; Diamonds and Kalyan Jewellers.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">Fintech &amp; UAE Market</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Wio Labs to Develop Agentic AI for Financial Services"
+              data-source="FintechNews UAE"
+              data-summary="Wio Holdings has set up a technology company to build agentic AI for financial services and other sectors. Called Wio Labs, this new firm will operate from the UAE, Economy Middle East reported."
+              data-link="https://fintechnews.ae/35367/ai/wio-labs-agentic-ai-financial-services-uae/">
+              <span class="card-source">FintechNews UAE</span>
+              <span class="card-title">Wio Labs to Develop Agentic AI for Financial Services</span>
+              <p class="card-summary">Wio Holdings has set up a technology company to build agentic AI for financial services and other sectors. Called Wio Labs, this new firm will operate from the UAE, Economy Middle East reported.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Jaywan Card Benefits Extend to Priority Pass Airport Lounges"
+              data-source="FintechNews UAE"
+              data-summary="Jaywan, the UAE’s national card scheme, has signed a partnership with Collinson International, which operates Priority Pass. Jaywan is managed by Al Etihad Payments, a subsidiary of the Central Bank of the UAE (CBUAE). It launched as the country’s first domestic card scheme."
+              data-link="https://fintechnews.ae/35360/payments/jaywan-card-benefits-priority-pass-uae/">
+              <span class="card-source">FintechNews UAE</span>
+              <span class="card-title">Jaywan Card Benefits Extend to Priority Pass Airport Lounges</span>
+              <p class="card-summary">Jaywan, the UAE’s national card scheme, has signed a partnership with Collinson International, which operates Priority Pass. Jaywan is managed by Al Etihad Payments, a subsidiary of the Central Bank of the UAE (CBUAE). It launched as the country’s first domestic card scheme.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Qatar’s General Tax Authority Partners with QNB on Virtual IBAN Payments"
+              data-source="FintechNews UAE"
+              data-summary="FintechNews UAE reports: Qatar’s General Tax Authority Partners with QNB on Virtual IBAN Payments."
+              data-link="https://fintechnews.ae/35353/qatar/qnb-general-tax-authority-virtual-iban-qatar/">
+              <span class="card-source">FintechNews UAE</span>
+              <span class="card-title">Qatar’s General Tax Authority Partners with QNB on Virtual IBAN Payments</span>
+              <p class="card-summary">FintechNews UAE reports: Qatar’s General Tax Authority Partners with QNB on Virtual IBAN Payments.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">Funds &amp; ETFs</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Anthropic gives the encryption industry a scare. What investors need to know"
+              data-source="CNBC Investing"
+              data-summary="CNBC Investing reports: Anthropic gives the encryption industry a scare. What investors need to know."
+              data-link="https://www.cnbc.com/2026/12/02/anthropic-cryptography-post-quantum-security.html">
+              <span class="card-source">CNBC Investing</span>
+              <span class="card-title">Anthropic gives the encryption industry a scare. What investors need to know</span>
+              <p class="card-summary">CNBC Investing reports: Anthropic gives the encryption industry a scare. What investors need to know.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="BlackRock unveils hybrid ETFs to expand access to private markets"
+              data-source="CNBC Investing"
+              data-summary="The firm is gearing up to launch three investing strategies on a new fund chassis, known as an exchange-traded interval fund."
+              data-link="https://www.cnbc.com/2026/12/02/blackrock-exchange-traded-interval-fund.html">
+              <span class="card-source">CNBC Investing</span>
+              <span class="card-title">BlackRock unveils hybrid ETFs to expand access to private markets</span>
+              <p class="card-summary">The firm is gearing up to launch three investing strategies on a new fund chassis, known as an exchange-traded interval fund.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Warren Buffett, the billionaire sage of investing, dies at age 96"
+              data-source="CNBC Investing"
+              data-summary="Warren Buffett, the lovable tycoon and philanthropist who became one of the world&#x27;s richest and most respected investors, died Tuesday at age 96. His death was announced by Berkshire Hathaway."
+              data-link="https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html">
+              <span class="card-source">CNBC Investing</span>
+              <span class="card-title">Warren Buffett, the billionaire sage of investing, dies at age 96</span>
+              <p class="card-summary">Warren Buffett, the lovable tycoon and philanthropist who became one of the world&#x27;s richest and most respected investors, died Tuesday at age 96. His death was announced by Berkshire Hathaway.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+      </section>
+      <section class="section-block" id="trade" style="--section-color:#3B82F6; --section-color-bg:#EFF6FF;">
+        <div class="section-header">
+          <h2 class="section-title">Trade</h2>
+          <span class="section-count">8 articles</span>
+        </div>
+        
+          <div class="subsection">
+            <h3 class="subsection-title">Global Indices (India · US · HKEX · LSE)</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Market Trading Guide: Trent among 3 stocks to buy on Thursday for healthy returns"
+              data-source="ET Markets"
+              data-summary="Indian markets declined amid profit booking, rising crude prices, rupee weakness and global uncertainty. Amid volatility, market expert Sachin Gupta recommends three stocks—Ipca Laboratories, Trent and V-Mart—with technical breakouts indicating potential upside."
+              data-link="https://economictimes.indiatimes.com/markets/stocks/news/market-trading-guide-trent-among-3-stocks-to-buy-on-thursday-for-healthy-returns/slideshow/136382493.cms">
+              <span class="card-source">ET Markets</span>
+              <span class="card-title">Market Trading Guide: Trent among 3 stocks to buy on Thursday for healthy returns</span>
+              <p class="card-summary">Indian markets declined amid profit booking, rising crude prices, rupee weakness and global uncertainty. Amid volatility, market expert Sachin Gupta recommends three stocks—Ipca Laboratories, Trent and V-Mart—with technical breakouts indicating potential upside.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Anand Mahindra remembers Warren Buffett as &#x27;Warren the Wise&#x27;, highlights his message on compounding kindness"
+              data-source="ET Markets"
+              data-summary="Anand Mahindra honored Warren Buffett, emphasizing his wisdom that extended beyond financial markets and investments. He highlighted Buffett&#x27;s choice to pledge his fortune towards charitable causes, showcasing his philanthropic spirit. Mahindra remarked on the importance of kindness, comparing it to financial returns in Buffett&#x27;s messages."
+              data-link="https://economictimes.indiatimes.com/markets/stocks/news/anand-mahindra-remembers-warren-buffett-as-warren-the-wise-highlights-his-message-on-compounding-kindness/articleshow/136377563.cms">
+              <span class="card-source">ET Markets</span>
+              <span class="card-title">Anand Mahindra remembers Warren Buffett as &#x27;Warren the Wise&#x27;, highlights his message on compounding kindness</span>
+              <p class="card-summary">Anand Mahindra honored Warren Buffett, emphasizing his wisdom that extended beyond financial markets and investments. He highlighted Buffett&#x27;s choice to pledge his fortune towards charitable causes, showcasing his philanthropic spirit. Mahindra remarked on the importance of kindness, comparing it to financial returns in Buffett&#x27;s messages.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Kaynes Technology among 5 stocks hitting 52-week low; shares slipped up to 16% in a month"
+              data-source="ET Markets"
+              data-summary="Five BSE 1000 stocks, including Kaynes Technology, KEC International and Navneet Education, hit fresh 52-week lows on Wednesday as the Sensex slumped 852 points amid broad-based market weakness."
+              data-link="https://economictimes.indiatimes.com/markets/stocks/news/kaynes-technology-among-5-stocks-hitting-52-week-low-shares-slipped-up-to-16-in-a-month/slideshow/136372587.cms">
+              <span class="card-source">ET Markets</span>
+              <span class="card-title">Kaynes Technology among 5 stocks hitting 52-week low; shares slipped up to 16% in a month</span>
+              <p class="card-summary">Five BSE 1000 stocks, including Kaynes Technology, KEC International and Navneet Education, hit fresh 52-week lows on Wednesday as the Sensex slumped 852 points amid broad-based market weakness.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">Commodities &amp; Precious Metals (Spot Gold/Silver LBMA)</h3>
+            <p class="empty-state">No articles available right now.</p>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">Crypto</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="As Financial Firms Enter Tokenized Equity Market, Bullish Builds Its Own Platform"
+              data-source="Finance Magnates"
+              data-summary="Finance Magnates reports: As Financial Firms Enter Tokenized Equity Market, Bullish Builds Its Own Platform."
+              data-link="https://www.financemagnates.com/cryptocurrency/as-financial-firms-enter-tokenized-equity-market-bullish-builds-its-own-platform/">
+              <span class="card-source">Finance Magnates</span>
+              <span class="card-title">As Financial Firms Enter Tokenized Equity Market, Bullish Builds Its Own Platform</span>
+              <p class="card-summary">Finance Magnates reports: As Financial Firms Enter Tokenized Equity Market, Bullish Builds Its Own Platform.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="MetaMask Borrows the Broker Playbook, Paying Traders 15% to Drive In-App Copy Trading"
+              data-source="Finance Magnates"
+              data-summary="MetaMask has turned its self-custody mobile wallet into a social platform with copy-trading features, allowing traders to follow one another and copy trades. The app, which already supports token swaps and perpetual futures, now has trade discovery and execution features along with performance rankings and trading feeds."
+              data-link="https://www.financemagnates.com/cryptocurrency/metamask-borrows-the-broker-playbook-paying-traders-15-to-drive-in-app-copy-trading/">
+              <span class="card-source">Finance Magnates</span>
+              <span class="card-title">MetaMask Borrows the Broker Playbook, Paying Traders 15% to Drive In-App Copy Trading</span>
+              <p class="card-summary">MetaMask has turned its self-custody mobile wallet into a social platform with copy-trading features, allowing traders to follow one another and copy trades. The app, which already supports token swaps and perpetual futures, now has trade discovery and execution features along with performance rankings and trading feeds.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">CFDs &amp; Margin</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="IBKR Margin Loans Drop Nearly $15 Billion as Trading Activity Jumps 20% in November"
+              data-source="Finance Magnates"
+              data-summary="November was a mixed month for Interactive Brokers (IBKR), as trading activity increased sharply while clients reduced margin borrowing by nearly $15 billion.Interactive Brokers’ client margin loan balances fell to $91.8 billion in November."
+              data-link="https://www.financemagnates.com/forex/brokers/ibkr-margin-loans-drop-nearly-15-billion-as-trading-activity-jumps-20-in-november/">
+              <span class="card-source">Finance Magnates</span>
+              <span class="card-title">IBKR Margin Loans Drop Nearly $15 Billion as Trading Activity Jumps 20% in November</span>
+              <p class="card-summary">November was a mixed month for Interactive Brokers (IBKR), as trading activity increased sharply while clients reduced margin borrowing by nearly $15 billion.Interactive Brokers’ client margin loan balances fell to $91.8 billion in November.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="What licensed digital-asset markets taught the industry that FX and CFD brokers can use"
+              data-source="Finance Magnates"
+              data-summary="A large part of my career was spent in licensed digital-asset businesses. I now run an FX and CFD firm. The move surprised some people, who assumed the two worlds had little in common."
+              data-link="https://www.financemagnates.com/thought-leadership/what-licensed-digital-asset-markets-taught-the-industry-that-fx-and-cfd-brokers-can-use/">
+              <span class="card-source">Finance Magnates</span>
+              <span class="card-title">What licensed digital-asset markets taught the industry that FX and CFD brokers can use</span>
+              <p class="card-summary">A large part of my career was spent in licensed digital-asset businesses. I now run an FX and CFD firm. The move surprised some people, who assumed the two worlds had little in common.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Uphold Reportedly Buys German Investment Firm DLT Finance"
+              data-source="LeapRate"
+              data-summary="Uphold has reportedly acquired Germany’s DLT Finance, giving banks, brokers and fintechs a possible route to regulated European products under licences that complement their own, with the terms of the deal undisclosed."
+              data-link="https://www.leaprate.com/crypto-digital-assets/uphold-reportedly-buys-german-investment-firm-dlt-finance/">
+              <span class="card-source">LeapRate</span>
+              <span class="card-title">Uphold Reportedly Buys German Investment Firm DLT Finance</span>
+              <p class="card-summary">Uphold has reportedly acquired Germany’s DLT Finance, giving banks, brokers and fintechs a possible route to regulated European products under licences that complement their own, with the terms of the deal undisclosed.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+      </section>
+      <section class="section-block" id="ai" style="--section-color:#8B5CF6; --section-color-bg:#F5F3FF;">
+        <div class="section-header">
+          <h2 class="section-title">AI</h2>
+          <span class="section-count">5 articles</span>
+        </div>
+        <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Perplexity caught an autonomous AI hacker trying to steal tokens"
+              data-source="TechCrunch AI"
+              data-summary="For the first week of November, Perplexity fended off a relentless AI-powered cyberattack, according to a detailed post-mortem published by the company on Wednesday."
+              data-link="https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">Perplexity caught an autonomous AI hacker trying to steal tokens</span>
+              <p class="card-summary">For the first week of November, Perplexity fended off a relentless AI-powered cyberattack, according to a detailed post-mortem published by the company on Wednesday.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="AI software factories still need human help, says Sonar CEO Tariq Shaukat"
+              data-source="TechCrunch AI"
+              data-summary="AI software factories still need human help, says Sonar CEO Tariq Shaukat Russell Brandom 9:02 AM PST · December 2, 2026 AI has made writing code easier than ever."
+              data-link="https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">AI software factories still need human help, says Sonar CEO Tariq Shaukat</span>
+              <p class="card-summary">AI software factories still need human help, says Sonar CEO Tariq Shaukat Russell Brandom 9:02 AM PST · December 2, 2026 AI has made writing code easier than ever.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Nvidia CEO Jensen Huang’s hearing in a word: Yikes"
+              data-source="TechCrunch AI"
+              data-summary="Nvidia CEO Jensen Huang’s hearing in a word: Yikes Rebecca Bellan 8:55 AM PST · December 2, 2026 Nvidia CEO Jensen Huang testified for nearly 12 hours behind closed doors before House lawmakers on Tuesday, facing questions about his relationship with alleged Chinese spy Alice Huang, AI chip diversion to"
+              data-link="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">Nvidia CEO Jensen Huang’s hearing in a word: Yikes</span>
+              <p class="card-summary">Nvidia CEO Jensen Huang’s hearing in a word: Yikes Rebecca Bellan 8:55 AM PST · December 2, 2026 Nvidia CEO Jensen Huang testified for nearly 12 hours behind closed doors before House lawmakers on Tuesday, facing questions about his relationship with alleged Chinese spy Alice Huang, AI chip diversion to</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Instagram cracks down on undisclosed realistic AI-generated content"
+              data-source="TechCrunch AI"
+              data-summary="Instagram cracks down on undisclosed realistic AI-generated content Aisha Malik 8:00 AM PST · December 2, 2026 Instagram announced on Wednesday that it’s making changes to help designate content that seems real but was made with AI."
+              data-link="https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">Instagram cracks down on undisclosed realistic AI-generated content</span>
+              <p class="card-summary">Instagram cracks down on undisclosed realistic AI-generated content Aisha Malik 8:00 AM PST · December 2, 2026 Instagram announced on Wednesday that it’s making changes to help designate content that seems real but was made with AI.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="OpenAI rolls out Dots agent to ChatGPT Plus"
+              data-source="TechCrunch AI"
+              data-summary="OpenAI rolls out Dots agent to ChatGPT Plus Ivan Mehta 6:35 AM PST · December 2, 2026 OpenAI said on Wednesday that subscribers to ChatGPT Plus will be able to use its Dots agent, which first launched in September in response to other popular AI assistants such as Instinct, Meta’s"
+              data-link="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">OpenAI rolls out Dots agent to ChatGPT Plus</span>
+              <p class="card-summary">OpenAI rolls out Dots agent to ChatGPT Plus Ivan Mehta 6:35 AM PST · December 2, 2026 OpenAI said on Wednesday that subscribers to ChatGPT Plus will be able to use its Dots agent, which first launched in September in response to other popular AI assistants such as Instinct, Meta’s</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+      </section>
+      <section class="section-block" id="companies" style="--section-color:#F59E0B; --section-color-bg:#FFFBEB;">
+        <div class="section-header">
+          <h2 class="section-title">Companies</h2>
+          <span class="section-count">5 articles</span>
+        </div>
+        <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Flock to lay off 28% of its staff"
+              data-source="TechCrunch"
+              data-summary="Flock to lay off 28% of its staff Lucas Ropek 11:39 AM PST · December 2, 2026 Flock, the embattled public safety company, is laying off more than a quarter of its staff."
+              data-link="https://techcrunch.com/2026/12/02/flock-to-lay-off-28-percent-of-its-staff/">
+              <span class="card-source">TechCrunch</span>
+              <span class="card-title">Flock to lay off 28% of its staff</span>
+              <p class="card-summary">Flock to lay off 28% of its staff Lucas Ropek 11:39 AM PST · December 2, 2026 Flock, the embattled public safety company, is laying off more than a quarter of its staff.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Mastodon redesigns its app, putting custom feeds in the spotlight"
+              data-source="TechCrunch"
+              data-summary="Mastodon redesigns its app, putting custom feeds in the spotlight Sarah Perez 11:10 AM PST · December 2, 2026 Mastodon, the open-source, decentralized alternative to X and Threads, has long offered lists as a way to organize accounts into groups of your own making."
+              data-link="https://techcrunch.com/2026/12/02/mastodon-redesigns-its-app-putting-custom-feeds-in-the-spotlight/">
+              <span class="card-source">TechCrunch</span>
+              <span class="card-title">Mastodon redesigns its app, putting custom feeds in the spotlight</span>
+              <p class="card-summary">Mastodon redesigns its app, putting custom feeds in the spotlight Sarah Perez 11:10 AM PST · December 2, 2026 Mastodon, the open-source, decentralized alternative to X and Threads, has long offered lists as a way to organize accounts into groups of your own making.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Hacking group claims data breach at therapy platform LifeStance by mass-emailing patients"
+              data-source="TechCrunch"
+              data-summary="TechCrunch reports: Hacking group claims data breach at therapy platform LifeStance by mass-emailing patients."
+              data-link="https://techcrunch.com/2026/12/02/hacking-group-claims-data-breach-at-therapy-platform-lifestance-by-mass-emailing-patients/">
+              <span class="card-source">TechCrunch</span>
+              <span class="card-title">Hacking group claims data breach at therapy platform LifeStance by mass-emailing patients</span>
+              <p class="card-summary">TechCrunch reports: Hacking group claims data breach at therapy platform LifeStance by mass-emailing patients.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Twitch CEO Dan Clancy is stepping down after nearly four years at the helm"
+              data-source="TechCrunch"
+              data-summary="Twitch CEO Dan Clancy is stepping down after nearly four years at the helm Aisha Malik 10:35 AM PST · December 2, 2026 Twitch CEO Dan Clancy is stepping down from his role, he announced on Wednesday in a blog post."
+              data-link="https://techcrunch.com/2026/12/02/twitch-ceo-dan-clancy-is-stepping-down-after-nearly-four-years-at-the-helm/">
+              <span class="card-source">TechCrunch</span>
+              <span class="card-title">Twitch CEO Dan Clancy is stepping down after nearly four years at the helm</span>
+              <p class="card-summary">Twitch CEO Dan Clancy is stepping down after nearly four years at the helm Aisha Malik 10:35 AM PST · December 2, 2026 Twitch CEO Dan Clancy is stepping down from his role, he announced on Wednesday in a blog post.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="AI Express expects to take delivery of 1st B737 MAX-10 in Feb; aims to complete white-tail aircraft retrofit by March-end"
+              data-source="ET Companies"
+              data-summary="Air India Express expects to receive its first Boeing 737 MAX 10 aircraft in February 2027. The airline plans to retrofit its 50 white-tail Boeing 737 MAX 8 planes by the end of March 2027."
+              data-link="https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/ai-express-expects-to-take-delivery-of-1st-b737-max-10-in-feb-aims-to-complete-white-tail-aircraft-retrofit-by-march-end/articleshow/136381192.cms">
+              <span class="card-source">ET Companies</span>
+              <span class="card-title">AI Express expects to take delivery of 1st B737 MAX-10 in Feb; aims to complete white-tail aircraft retrofit by March-end</span>
+              <p class="card-summary">Air India Express expects to receive its first Boeing 737 MAX 10 aircraft in February 2027. The airline plans to retrofit its 50 white-tail Boeing 737 MAX 8 planes by the end of March 2027.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+      </section>
+      <section class="section-block" id="product" style="--section-color:#EC4899; --section-color-bg:#FDF2F8;">
+        <div class="section-header">
+          <h2 class="section-title">Product</h2>
+          <span class="section-count">5 articles</span>
+        </div>
+        <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Android’s new voice broadcasting feature could make noisy places more accessible"
+              data-source="TechCrunch Apps"
+              data-summary="Android’s new voice broadcasting feature could make noisy places more accessible Sarah Perez 9:00 AM PST · December 2, 2026 With the release of Android 17’s latest update, Google is expanding its support for Auracast, a Bluetooth Low Energy (BLE) technology that lets a single device transmit audio to multiple"
+              data-link="https://techcrunch.com/2026/12/02/androids-new-voice-broadcasting-feature-could-make-noisy-places-more-accessible/">
+              <span class="card-source">TechCrunch Apps</span>
+              <span class="card-title">Android’s new voice broadcasting feature could make noisy places more accessible</span>
+              <p class="card-summary">Android’s new voice broadcasting feature could make noisy places more accessible Sarah Perez 9:00 AM PST · December 2, 2026 With the release of Android 17’s latest update, Google is expanding its support for Auracast, a Bluetooth Low Energy (BLE) technology that lets a single device transmit audio to multiple</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Spotify Wrapped 2026 introduces Audio Twins, artist trading cards, and a Time Machine"
+              data-source="TechCrunch Apps"
+              data-summary="Spotify Wrapped 2026 introduces Audio Twins, artist trading cards, and a Time Machine Sarah Perez 5:00 AM PST · December 2, 2026 Spotify Wrapped, the annual music review that turns listeners’ streaming data into a viral social media phenomenon, returns on Wednesday with a host of new features."
+              data-link="https://techcrunch.com/2026/12/02/spotify-wrapped-2026-introduces-audio-twins-artist-trading-cards-and-a-time-machine/">
+              <span class="card-source">TechCrunch Apps</span>
+              <span class="card-title">Spotify Wrapped 2026 introduces Audio Twins, artist trading cards, and a Time Machine</span>
+              <p class="card-summary">Spotify Wrapped 2026 introduces Audio Twins, artist trading cards, and a Time Machine Sarah Perez 5:00 AM PST · December 2, 2026 Spotify Wrapped, the annual music review that turns listeners’ streaming data into a viral social media phenomenon, returns on Wednesday with a host of new features.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="GWork"
+              data-source="Product Hunt"
+              data-summary="Product Hunt reports: GWork."
+              data-link="https://www.producthunt.com/products/gptbots-ai">
+              <span class="card-source">Product Hunt</span>
+              <span class="card-title">GWork</span>
+              <p class="card-summary">Product Hunt reports: GWork.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Landbase"
+              data-source="Product Hunt"
+              data-summary="Go beyond web search with business data built for AI agents. Discussion | Link"
+              data-link="https://www.producthunt.com/products/landbase">
+              <span class="card-source">Product Hunt</span>
+              <span class="card-title">Landbase</span>
+              <p class="card-summary">Go beyond web search with business data built for AI agents. Discussion | Link</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Phanera"
+              data-source="Product Hunt"
+              data-summary="Product Hunt reports: Phanera."
+              data-link="https://www.producthunt.com/products/phanera">
+              <span class="card-source">Product Hunt</span>
+              <span class="card-title">Phanera</span>
+              <p class="card-summary">Product Hunt reports: Phanera.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+      </section>
+      <section class="section-block" id="vocabulary" style="--section-color:#6366F1; --section-color-bg:#EEF2FF;">
+        <div class="section-header">
+          <h2 class="section-title">Vocabulary</h2>
+          <span class="section-count">5 terms today</span>
+        </div>
+        <div class="vocab-grid">
+          
+        <div class="vocab-card">
+          <p class="vocab-label">Term 1 of 5</p>
+          <h3 class="vocab-term">CBDC – Central Bank Digital Currency</h3>
+          <p class="vocab-definition">A sovereign digital currency issued directly by a central bank, existing as a liability of the state rather than a commercial bank. Retail CBDCs give households direct central-bank accounts; wholesale CBDCs target interbank settlement. Over 130 countries are exploring CBDCs. China&#x27;s e-CNY is the most advanced large-economy deployment. Key design questions include privacy versus traceability, disintermediation risk to commercial banks, and programmable money features. The BIS Innovation Hub coordinates research and cross-border CBDC interoperability pilots.</p>
+        </div>
+        <div class="vocab-card">
+          <p class="vocab-label">Term 2 of 5</p>
+          <h3 class="vocab-term">SWIFT gpi – Global Payments Innovation</h3>
+          <p class="vocab-definition">An overlay service on the SWIFT network that gives cross-border payment participants end-to-end tracking, same-day settlement in most corridors, and full transparency of fees and FX deductions. Adopted by over 4,000 banks, gpi now carries the majority of SWIFT cross-border payments. It is a competitive response to fintech challengers (Wise, Ripple) and a stepping stone toward the ISO 20022 migration. The ultimate ambition — instant, frictionless cross-border payment — remains a goal for the next phase.</p>
+        </div>
+        <div class="vocab-card">
+          <p class="vocab-label">Term 3 of 5</p>
+          <h3 class="vocab-term">Drawdown</h3>
+          <p class="vocab-definition">The peak-to-trough decline in portfolio value over a given period. Maximum Drawdown captures the worst historical loss from any peak — a critical risk metric for evaluating strategies and setting investor expectations. A 30% drawdown requires a 43% recovery gain just to return to flat, illustrating the asymmetric mathematics of losses. Time to recovery (drawdown duration) matters as much as magnitude: a strategy that fully recovers in three months is far less damaging operationally than one that takes three years.</p>
+        </div>
+        <div class="vocab-card">
+          <p class="vocab-label">Term 4 of 5</p>
+          <h3 class="vocab-term">Momentum Factor</h3>
+          <p class="vocab-definition">A quantitative anomaly where assets that have recently outperformed continue to outperform over the next 3–12 months, and vice versa. Documented across equities, bonds, commodities, and currencies, momentum is one of the most robust and persistent risk premia in finance. It is believed to arise from slow incorporation of information (under-reaction) followed by trend-chasing behaviour (over-reaction). The key risk is momentum crash — a sudden, violent reversal during market stress when crowded momentum trades unwind simultaneously, amplifying losses.</p>
+        </div>
+        <div class="vocab-card">
+          <p class="vocab-label">Term 5 of 5</p>
+          <h3 class="vocab-term">Liquidity Pool (DeFi)</h3>
+          <p class="vocab-definition">A smart-contract-held reserve of two or more tokens that enables decentralised trading without a traditional order book. Traders swap directly against the pool; the price adjusts automatically via a bonding curve (e.g., x × y = k in Uniswap v2). Liquidity providers deposit both tokens and earn a proportional share of trading fees. Concentrated liquidity (Uniswap v3) lets providers focus capital around a price range, earning higher fees but requiring active management. Total value locked (TVL) in liquidity pools across DeFi exceeded $80B at peak and serves as the sector&#x27;s headline size metric.</p>
+        </div>
+        </div>
+      </section>
+  </main>
+
+  <footer>
+    <p>Auto-generated daily at 8:00 AM IST</p>
+    <p style="margin-top:4px;">Sources: Economic Times · LiveMint · Bloomberg · TechCrunch · Crunchbase · FintechNews.ae · Arabian Business · Reuters · CNBC · CoinDesk · Cointelegraph · Kitco · BullionVault &amp; more</p>
+  </footer>
+
+  <!-- Article Modal -->
+  <div id="article-modal" class="modal-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeArticleModal()" aria-label="Close">&times;</button>
+      <span class="modal-source" id="modal-source"></span>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-divider"></div>
+      <p class="modal-summary" id="modal-summary"></p>
+      <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">
+        Read Full Article &rarr;
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Dynamically pin nav below header and set scroll-margin-top on sections
+    function fixStickyOffsets() {
+      var headerH = document.querySelector('header').offsetHeight;
+      var nav = document.querySelector('nav');
+      nav.style.top = headerH + 'px';
+      var offset = headerH + nav.offsetHeight + 8;
+      document.querySelectorAll('.section-block').forEach(function(el) {
+        el.style.scrollMarginTop = offset + 'px';
+      });
+    }
+    fixStickyOffsets();
+    window.addEventListener('resize', fixStickyOffsets);
+
+    function openArticle(card) {
+      document.getElementById('modal-source').textContent = card.dataset.source;
+      document.getElementById('modal-title').textContent = card.dataset.title;
+      document.getElementById('modal-summary').textContent = card.dataset.summary || 'No summary available.';
+      document.getElementById('modal-link').href = card.dataset.link;
+      document.getElementById('article-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('article-modal')) closeArticleModal();
+    }
+    function closeArticleModal() {
+      document.getElementById('article-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeArticleModal();
+    });
+    document.querySelectorAll('.card').forEach(function(card) {
+      card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openArticle(card); }
+      });
+    });
+  </script>
+
+</body>
+</html>

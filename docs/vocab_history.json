@@ -1,18 +1,4 @@
 {
-  "2026-09-02": [
-    "Implied Volatility Surface",
-    "ISO 20022",
-    "Open Interest",
-    "Carry Trade",
-    "Embedded Payments / Super App"
-  ],
-  "2026-09-03": [
-    "Delta Hedging",
-    "MEV \u2013 Maximal Extractable Value",
-    "Repo / Reverse Repo",
-    "Information Ratio (IR)",
-    "SWIFT gpi \u2013 Global Payments Innovation"
-  ],
   "2026-09-04": [
     "Smart Order Routing (SOR)",
     "Payment for Order Flow (PFOF)",
@@ -635,5 +621,12 @@
     "Liquidity Coverage Ratio (LCR)",
     "Drawdown",
     "AUM \u2013 Assets Under Management"
+  ],
+  "2026-12-03": [
+    "CBDC \u2013 Central Bank Digital Currency",
+    "SWIFT gpi \u2013 Global Payments Innovation",
+    "Drawdown",
+    "Momentum Factor",
+    "Liquidity Pool (DeFi)"
   ]
 }
