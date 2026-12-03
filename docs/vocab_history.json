@@ -1,11 +1,4 @@
 {
-  "2026-09-04": [
-    "Smart Order Routing (SOR)",
-    "Payment for Order Flow (PFOF)",
-    "Dark Pool",
-    "Momentum Factor",
-    "Prime of Prime (PoP)"
-  ],
   "2026-09-05": [
     "MEV \u2013 Maximal Extractable Value",
     "Payment for Order Flow (PFOF)",
@@ -628,5 +621,12 @@
     "Drawdown",
     "Momentum Factor",
     "Liquidity Pool (DeFi)"
+  ],
+  "2026-12-04": [
+    "UCITS",
+    "Yield Curve Control (YCC)",
+    "Contango vs Backwardation",
+    "Open Interest",
+    "RegTech"
   ]
 }
