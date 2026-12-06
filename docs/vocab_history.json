@@ -1,11 +1,4 @@
 {
-  "2026-09-06": [
-    "Implied Volatility Surface",
-    "Open Interest",
-    "BaaS \u2013 Banking as a Service",
-    "Momentum Factor",
-    "Regulatory Capital / CET1"
-  ],
   "2026-09-07": [
     "Value at Risk (VaR)",
     "SWIFT gpi \u2013 Global Payments Innovation",
@@ -627,6 +620,13 @@
     "Gamma Squeeze",
     "Open Interest",
     "Embedded Payments / Super App",
+    "Collateral Management"
+  ],
+  "2026-12-06": [
+    "Delta Hedging",
+    "Repo Rate",
+    "Market Microstructure",
+    "Basis Points (bps)",
     "Collateral Management"
   ]
 }
