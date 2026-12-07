@@ -1,11 +1,4 @@
 {
-  "2026-09-07": [
-    "Value at Risk (VaR)",
-    "SWIFT gpi \u2013 Global Payments Innovation",
-    "Funding Rate (Crypto)",
-    "Liquidity Pool (DeFi)",
-    "Transaction Cost Analysis (TCA)"
-  ],
   "2026-09-08": [
     "Perpetual Futures (Perps)",
     "Repo / Reverse Repo",
@@ -628,5 +621,12 @@
     "Market Microstructure",
     "Basis Points (bps)",
     "Collateral Management"
+  ],
+  "2026-12-07": [
+    "Value at Risk (VaR)",
+    "Liquidity Coverage Ratio (LCR)",
+    "Impermanent Loss",
+    "AUM \u2013 Assets Under Management",
+    "Transaction Cost Analysis (TCA)"
   ]
 }
