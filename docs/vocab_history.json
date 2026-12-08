@@ -1,11 +1,4 @@
 {
-  "2026-09-08": [
-    "Perpetual Futures (Perps)",
-    "Repo / Reverse Repo",
-    "Payment for Order Flow (PFOF)",
-    "Open Interest",
-    "Stress Testing / DFAST"
-  ],
   "2026-09-09": [
     "CBDC \u2013 Central Bank Digital Currency",
     "Liquidity Coverage Ratio (LCR)",
@@ -628,5 +621,12 @@
     "Impermanent Loss",
     "AUM \u2013 Assets Under Management",
     "Transaction Cost Analysis (TCA)"
+  ],
+  "2026-12-08": [
+    "Perpetual Futures (Perps)",
+    "Tokenisation of Real-World Assets (RWA)",
+    "Duration",
+    "Liquidity Pool (DeFi)",
+    "Dispersion Trading"
   ]
 }
