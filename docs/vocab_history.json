@@ -1,11 +1,4 @@
 {
-  "2026-09-09": [
-    "CBDC \u2013 Central Bank Digital Currency",
-    "Liquidity Coverage Ratio (LCR)",
-    "Alpha Decay",
-    "Momentum Factor",
-    "Transaction Cost Analysis (TCA)"
-  ],
   "2026-09-10": [
     "UCITS",
     "Prime Brokerage",
@@ -628,5 +621,12 @@
     "Duration",
     "Liquidity Pool (DeFi)",
     "Dispersion Trading"
+  ],
+  "2026-12-09": [
+    "CBDC \u2013 Central Bank Digital Currency",
+    "Drawdown",
+    "VWAP / TWAP",
+    "AUM \u2013 Assets Under Management",
+    "Open Banking / PSD3"
   ]
 }
