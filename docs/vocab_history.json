@@ -1,11 +1,4 @@
 {
-  "2026-09-10": [
-    "UCITS",
-    "Prime Brokerage",
-    "Value at Risk (VaR)",
-    "Dark Pool",
-    "Basis Points (bps)"
-  ],
   "2026-09-11": [
     "MEV \u2013 Maximal Extractable Value",
     "Payment for Order Flow (PFOF)",
@@ -628,5 +621,12 @@
     "VWAP / TWAP",
     "AUM \u2013 Assets Under Management",
     "Open Banking / PSD3"
+  ],
+  "2026-12-10": [
+    "ISO 20022",
+    "Gamma Squeeze",
+    "Dark Pool",
+    "Sharpe Ratio",
+    "Impermanent Loss"
   ]
 }
