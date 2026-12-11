@@ -1,11 +1,4 @@
 {
-  "2026-09-11": [
-    "MEV \u2013 Maximal Extractable Value",
-    "Payment for Order Flow (PFOF)",
-    "Carry Trade",
-    "Open Banking / PSD3",
-    "Dispersion Trading"
-  ],
   "2026-09-12": [
     "MEV \u2013 Maximal Extractable Value",
     "Repo / Reverse Repo",
@@ -628,5 +621,12 @@
     "Dark Pool",
     "Sharpe Ratio",
     "Impermanent Loss"
+  ],
+  "2026-12-11": [
+    "UCITS",
+    "Implied Volatility Surface",
+    "Algorithmic Market Making",
+    "Open Banking / PSD3",
+    "Regulatory Capital / CET1"
   ]
 }
