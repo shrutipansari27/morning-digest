@@ -1,11 +1,4 @@
 {
-  "2026-09-12": [
-    "MEV \u2013 Maximal Extractable Value",
-    "Repo / Reverse Repo",
-    "CBDC \u2013 Central Bank Digital Currency",
-    "Impermanent Loss",
-    "Collateral Management"
-  ],
   "2026-09-13": [
     "Delta Hedging",
     "T+1 Settlement",
@@ -628,5 +621,12 @@
     "Algorithmic Market Making",
     "Open Banking / PSD3",
     "Regulatory Capital / CET1"
+  ],
+  "2026-12-12": [
+    "Value at Risk (VaR)",
+    "DORA \u2013 Digital Operational Resilience Act",
+    "Information Ratio (IR)",
+    "Duration",
+    "Transaction Cost Analysis (TCA)"
   ]
 }
