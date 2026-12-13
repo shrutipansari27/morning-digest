@@ -1,11 +1,4 @@
 {
-  "2026-09-13": [
-    "Delta Hedging",
-    "T+1 Settlement",
-    "Information Ratio (IR)",
-    "SWIFT gpi \u2013 Global Payments Innovation",
-    "VWAP / TWAP"
-  ],
   "2026-09-14": [
     "ISO 20022",
     "Drawdown",
@@ -628,5 +621,12 @@
     "Information Ratio (IR)",
     "Duration",
     "Transaction Cost Analysis (TCA)"
+  ],
+  "2026-12-13": [
+    "Securities Lending",
+    "Algorithmic Market Making",
+    "RegTech",
+    "VWAP / TWAP",
+    "Collateral Management"
   ]
 }
