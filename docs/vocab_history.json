@@ -1,11 +1,4 @@
 {
-  "2026-09-14": [
-    "ISO 20022",
-    "Drawdown",
-    "Market Microstructure",
-    "Momentum Factor",
-    "Regulatory Capital / CET1"
-  ],
   "2026-09-15": [
     "Repo / Reverse Repo",
     "Gamma Squeeze",
@@ -628,5 +621,12 @@
     "RegTech",
     "VWAP / TWAP",
     "Collateral Management"
+  ],
+  "2026-12-14": [
+    "Yield Curve Control (YCC)",
+    "CCP \u2013 Central Counterparty Clearing",
+    "Alpha Decay",
+    "Prime of Prime (PoP)",
+    "Transaction Cost Analysis (TCA)"
   ]
 }
