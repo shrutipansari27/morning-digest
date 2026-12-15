@@ -1,11 +1,4 @@
 {
-  "2026-09-15": [
-    "Repo / Reverse Repo",
-    "Gamma Squeeze",
-    "Stress Testing / DFAST",
-    "Dark Pool",
-    "Duration"
-  ],
   "2026-09-16": [
     "Gamma Squeeze",
     "Collateral Transformation",
@@ -628,5 +621,12 @@
     "Alpha Decay",
     "Prime of Prime (PoP)",
     "Transaction Cost Analysis (TCA)"
+  ],
+  "2026-12-15": [
+    "ISO 20022",
+    "Open Interest",
+    "RegTech",
+    "Tokenisation of Real-World Assets (RWA)",
+    "Liquidity Pool (DeFi)"
   ]
 }
