@@ -1,11 +1,4 @@
 {
-  "2026-09-18": [
-    "Contango vs Backwardation",
-    "MiCA \u2013 Markets in Crypto-Assets Regulation",
-    "Embedded Finance",
-    "Carry Trade",
-    "SWIFT gpi \u2013 Global Payments Innovation"
-  ],
   "2026-09-19": [
     "UCITS",
     "CBDC \u2013 Central Bank Digital Currency",
@@ -628,5 +621,12 @@
     "Algorithmic Market Making",
     "Market Microstructure",
     "Dispersion Trading"
+  ],
+  "2026-12-18": [
+    "Delta Hedging",
+    "Open Interest",
+    "Cross-Margining",
+    "Funding Rate (Crypto)",
+    "Transaction Cost Analysis (TCA)"
   ]
 }

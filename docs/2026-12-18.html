@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Digest — Friday, 18 December 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-hover: 0 6px 20px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06);
+      --radius: 12px;
+      --section-color: #64748B;
+      --section-color-bg: #F8FAFC;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-logo {
+      width: 34px;
+      height: 34px;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .header-title { font-size: 19px; font-weight: 700; color: #0F172A; letter-spacing: -0.4px; }
+    .header-date { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Navigation */
+    nav {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 69px;
+      z-index: 99;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-inner a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 13px 14px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-inner a:hover {
+      color: #0F172A;
+      border-bottom-color: #CBD5E1;
+    }
+
+    /* Main */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+    }
+
+    /* Section */
+    .section-block {
+      margin-bottom: 52px;
+      scroll-margin-top: 120px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title { font-size: 18px; font-weight: 700; color: #0F172A; letter-spacing: -0.3px; padding-left: 12px; border-left: 3px solid var(--section-color); }
+    .section-count {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* Subsections */
+    .subsection { margin-bottom: 28px; }
+    .subsection-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .card-source {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.45;
+      display: block;
+    }
+    .card:hover .card-title { color: var(--section-color); }
+    .card-summary {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .card-read-more {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--section-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+    .card:hover .card-read-more { opacity: 1; }
+    .empty-state { color: var(--text-muted); font-size: 14px; padding: 16px 0; }
+
+    /* Vocabulary */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .vocab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--section-color);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+    }
+    .vocab-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--section-color);
+      margin-bottom: 8px;
+    }
+    .vocab-term { font-size: 17px; font-weight: 700; color: #0F172A; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .vocab-definition { font-size: 13.5px; color: var(--text-secondary); line-height: 1.75; }
+
+    /* Footer */
+    footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 22px 24px;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Article Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(2px);
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 40px 44px 36px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.10);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+      padding: 4px;
+      border-radius: 4px;
+      transition: color 0.15s;
+    }
+    .modal-close:hover { color: #0F172A; }
+    .modal-source {
+      display: inline-flex;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.45;
+      margin-bottom: 20px;
+      letter-spacing: -0.3px;
+    }
+    .modal-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 20px;
+    }
+    .modal-summary {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 11px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .modal-link:hover { background: #1E293B; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      header { padding: 12px 16px; }
+      nav { top: 61px; }
+      main { padding: 24px 16px 40px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .vocab-card { padding: 20px; }
+      .section-title { font-size: 17px; }
+      .modal-content { padding: 28px 20px 24px; }
+      .modal-title { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">MD</div>
+      <div>
+        <div class="header-title">Morning Digest</div>
+        <div class="header-date">Friday, 18 December 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#key-announcements">⚡ Key Announcements</a>
+      <a href="#wealth">Wealth</a>
+      <a href="#trade">Trade</a>
+      <a href="#ai">AI</a>
+      <a href="#companies">Companies</a>
+      <a href="#product">Product</a>
+      <a href="#vocabulary">Vocabulary</a>
+    </div>
+  </nav>
+
+  <main>
+    
+      <section class="section-block alert-section" id="key-announcements"
+               style="--section-color:#D97706; --section-color-bg:#FFFBEB;">
+        <div class="section-header">
+          <h2 class="section-title">⚡ Key Announcements</h2>
+          <span class="section-count">3 items</span>
+        </div>
+        <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Gold vs Silver prices: Which metal will outperform in 2027 as UBS expects two more Fed rate hikes in Q1?"
+              data-source="LiveMint Markets"
+              data-summary="Gold vs Silver price prediction 2027: Gold and silver prices could see a substantial recovery in 2027, although the near-term outlook remains uncertain amid expectations of more interest rate hikes by the US Federal Reserve, said UBS in a report."
+              data-link="https://www.livemint.com/market/commodities/gold-vs-silver-prices-which-metal-will-outperform-in-2027-as-ubs-expects-two-more-fed-rate-hikes-in-q1-11797562622261.html">
+              <span class="card-source">LiveMint Markets</span>
+              <span class="card-title">Gold vs Silver prices: Which metal will outperform in 2027 as UBS expects two more Fed rate hikes in Q1?</span>
+              <p class="card-summary">Gold vs Silver price prediction 2027: Gold and silver prices could see a substantial recovery in 2027, although the near-term outlook remains uncertain amid expectations of more interest rate hikes by the US Federal Reserve, said UBS in a report.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap"
+              data-source="Bloomberg Markets"
+              data-summary="Bloomberg Markets reports: Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap."
+              data-link="https://www.bloomberg.com/news/articles/2026-12-17/stock-market-today-dow-s-p-live-updates">
+              <span class="card-source">Bloomberg Markets</span>
+              <span class="card-title">Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap</span>
+              <p class="card-summary">Bloomberg Markets reports: Asian Stocks Rise, Yen Holds Gains After BOJ Hike: Markets Wrap.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Yen Holds Gains After BOJ Raises Rates With Two Dissents"
+              data-source="Bloomberg Markets"
+              data-summary="Bloomberg Markets reports: Yen Holds Gains After BOJ Raises Rates With Two Dissents."
+              data-link="https://www.bloomberg.com/news/articles/2026-12-18/yen-pares-gains-after-boj-raises-rates-with-two-dissents">
+              <span class="card-source">Bloomberg Markets</span>
+              <span class="card-title">Yen Holds Gains After BOJ Raises Rates With Two Dissents</span>
+              <p class="card-summary">Bloomberg Markets reports: Yen Holds Gains After BOJ Raises Rates With Two Dissents.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+      </section>
+      <section class="section-block" id="wealth" style="--section-color:#10B981; --section-color-bg:#ECFDF5;">
+        <div class="section-header">
+          <h2 class="section-title">Wealth</h2>
+          <span class="section-count">3 articles</span>
+        </div>
+        
+          <div class="subsection">
+            <h3 class="subsection-title">Wealth Management</h3>
+            <p class="empty-state">No articles available right now.</p>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">Fintech &amp; UAE Market</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Top 5 Key Trends and Developments in Saudi Arabia’s Fintech Sector"
+              data-source="FintechNews UAE"
+              data-summary="Saudi Arabia’s fintech ecosystem expanded further in 2026, fueled by sustained investment activity and a new national strategy targeting the financing gap holding back small and medium-sized enterprises (SMEs). Electronic payments continued to dominate retail transactions, while open banking transitioned to commercial licensing."
+              data-link="https://fintechnews.ae/35982/saudi/top-key-trends-and-developments-in-saudi-arabias-fintech-sector/">
+              <span class="card-source">FintechNews UAE</span>
+              <span class="card-title">Top 5 Key Trends and Developments in Saudi Arabia’s Fintech Sector</span>
+              <p class="card-summary">Saudi Arabia’s fintech ecosystem expanded further in 2026, fueled by sustained investment activity and a new national strategy targeting the financing gap holding back small and medium-sized enterprises (SMEs). Electronic payments continued to dominate retail transactions, while open banking transitioned to commercial licensing.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Fuze Finance Secures UAE Licence Approvals to Expand Into Payments"
+              data-source="FintechNews UAE"
+              data-summary="Fuze Finance has secured two UAE approvals that allow it to expand into payments. The Central Bank of the UAE (CBUAE) has approved the firm to operate under Retail Payment Services Category III. Separately, the Dubai Financial Services Authority (DFSA) has granted it in-principle approval for money services."
+              data-link="https://fintechnews.ae/35972/payments/fuze-finance-uae-licence-payments-cbuae-dfsa/">
+              <span class="card-source">FintechNews UAE</span>
+              <span class="card-title">Fuze Finance Secures UAE Licence Approvals to Expand Into Payments</span>
+              <p class="card-summary">Fuze Finance has secured two UAE approvals that allow it to expand into payments. The Central Bank of the UAE (CBUAE) has approved the firm to operate under Retail Payment Services Category III. Separately, the Dubai Financial Services Authority (DFSA) has granted it in-principle approval for money services.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Rakbank Offers Financing to Eligible NEOPAY Merchants"
+              data-source="FintechNews UAE"
+              data-summary="NEOPAY has partnered with Rakbank to offer bank financing to its merchants in the UAE. Under the agreement, Rakbank will offer funding to eligible merchants on preferential terms. They can use it for working capital, growth and day-to-day costs. Merchants will also gain access to the bank’s other services."
+              data-link="https://fintechnews.ae/35967/payments/neopay-rakbank-partnership-merchant-financing-uae/">
+              <span class="card-source">FintechNews UAE</span>
+              <span class="card-title">Rakbank Offers Financing to Eligible NEOPAY Merchants</span>
+              <p class="card-summary">NEOPAY has partnered with Rakbank to offer bank financing to its merchants in the UAE. Under the agreement, Rakbank will offer funding to eligible merchants on preferential terms. They can use it for working capital, growth and day-to-day costs. Merchants will also gain access to the bank’s other services.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">Funds &amp; ETFs</h3>
+            <p class="empty-state">No articles available right now.</p>
+          </div>
+      </section>
+      <section class="section-block" id="trade" style="--section-color:#3B82F6; --section-color-bg:#EFF6FF;">
+        <div class="section-header">
+          <h2 class="section-title">Trade</h2>
+          <span class="section-count">9 articles</span>
+        </div>
+        
+          <div class="subsection">
+            <h3 class="subsection-title">Global Indices (India · US · HKEX · LSE)</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Positive Breakout: These 5 stocks closed above their 200-DMAs"
+              data-source="ET Markets"
+              data-summary="Five Nifty500 stocks gained over 1% and closed above their 200-day moving averages on December 17, according to StockEdge&#x27;s technical scan."
+              data-link="https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-5-stocks-closed-above-their-200-dmas/slideshow/136838234.cms">
+              <span class="card-source">ET Markets</span>
+              <span class="card-title">Positive Breakout: These 5 stocks closed above their 200-DMAs</span>
+              <p class="card-summary">Five Nifty500 stocks gained over 1% and closed above their 200-day moving averages on December 17, according to StockEdge&#x27;s technical scan.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Stock Market Live Updates: GIFT Nifty signals a positive start; Asian shares trade higher"
+              data-source="ET Markets"
+              data-summary="ET Markets reports: Stock Market Live Updates: GIFT Nifty signals a positive start; Asian shares trade higher."
+              data-link="https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-motors-pv-adani-enterprises-share-price-18-december-2026/liveblog/136837045.cms">
+              <span class="card-source">ET Markets</span>
+              <span class="card-title">Stock Market Live Updates: GIFT Nifty signals a positive start; Asian shares trade higher</span>
+              <p class="card-summary">ET Markets reports: Stock Market Live Updates: GIFT Nifty signals a positive start; Asian shares trade higher.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Brokerage houses Anand Rathi, Centrum, others bullish on Shalimar Paints"
+              data-source="ET Markets"
+              data-summary="ListenLeading brokerage firms and equity research houses, including Anand Rathi Investment Services, Centrum Broking, Lakshmishree Equity Research, and SafeInvex Research, have issued bullish &#x27;Buy&#x27; recommendations on Shalimar Paints Ltd, projecting near-to-medium-term target prices indicating roughly 18-20 per cent upside - and even higher in select scenarios - backed by strong"
+              data-link="https://economictimes.indiatimes.com/markets/stocks/news/brokerage-houses-anand-rathi-centrum-others-bullish-on-shalimar-paints/articleshow/136826842.cms">
+              <span class="card-source">ET Markets</span>
+              <span class="card-title">Brokerage houses Anand Rathi, Centrum, others bullish on Shalimar Paints</span>
+              <p class="card-summary">ListenLeading brokerage firms and equity research houses, including Anand Rathi Investment Services, Centrum Broking, Lakshmishree Equity Research, and SafeInvex Research, have issued bullish &#x27;Buy&#x27; recommendations on Shalimar Paints Ltd, projecting near-to-medium-term target prices indicating roughly 18-20 per cent upside - and even higher in select scenarios - backed by strong</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">Commodities &amp; Precious Metals (Spot Gold/Silver LBMA)</h3>
+            <p class="empty-state">No articles available right now.</p>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">Crypto</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Binance Plans Two Platforms for Ukrainians, but Only One Could Attract Local Traders"
+              data-source="Finance Magnates"
+              data-summary="Finance Magnates reports: Binance Plans Two Platforms for Ukrainians, but Only One Could Attract Local Traders."
+              data-link="https://www.financemagnates.com/cryptocurrency/exchange/binance-plans-two-platforms-for-ukrainians-but-only-one-could-attract-local-traders/">
+              <span class="card-source">Finance Magnates</span>
+              <span class="card-title">Binance Plans Two Platforms for Ukrainians, but Only One Could Attract Local Traders</span>
+              <p class="card-summary">Finance Magnates reports: Binance Plans Two Platforms for Ukrainians, but Only One Could Attract Local Traders.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Kraken’s 6.15% Stablecoin Offer Turns Clients into Unsecured Lenders"
+              data-source="Finance Magnates"
+              data-summary="Kraken customers in parts of Europe can now earn up to 6.15% a year on their stablecoins. The coins still show up in their Kraken accounts, but ownership passes to a company in the British Virgin Islands as soon as they enter the rewards programme."
+              data-link="https://www.financemagnates.com/cryptocurrency/exchange/krakens-615-stablecoin-offer-turns-clients-into-unsecured-lenders/">
+              <span class="card-source">Finance Magnates</span>
+              <span class="card-title">Kraken’s 6.15% Stablecoin Offer Turns Clients into Unsecured Lenders</span>
+              <p class="card-summary">Kraken customers in parts of Europe can now earn up to 6.15% a year on their stablecoins. The coins still show up in their Kraken accounts, but ownership passes to a company in the British Virgin Islands as soon as they enter the rewards programme.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="KuCoin &quot;Rejects&quot; Russia Sanctions Allegations, Plans EU Legal Challenge"
+              data-source="Finance Magnates"
+              data-summary="KuCoin Global has challenged the European Union&#x27;s decision to ban transactions with the cryptocurrency exchange, rejecting allegations that it significantly frustrated sanctions against Russia.The Council of the European Union adopted its 22nd sanctions package against Russia today (Thursday)."
+              data-link="https://www.financemagnates.com/cryptocurrency/kucoin-rejects-russia-sanctions-allegations-plans-eu-legal-challenge/">
+              <span class="card-source">Finance Magnates</span>
+              <span class="card-title">KuCoin &quot;Rejects&quot; Russia Sanctions Allegations, Plans EU Legal Challenge</span>
+              <p class="card-summary">KuCoin Global has challenged the European Union&#x27;s decision to ban transactions with the cryptocurrency exchange, rejecting allegations that it significantly frustrated sanctions against Russia.The Council of the European Union adopted its 22nd sanctions package against Russia today (Thursday).</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+          <div class="subsection">
+            <h3 class="subsection-title">CFDs &amp; Margin</h3>
+            <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="AI Trading Bots Could Drive Up Brokers’ Market Data Bills. CME Is Already Drawing the Line"
+              data-source="Finance Magnates"
+              data-summary="An AI assistant that monitors prices and executes trades while a trader is logged in, and a bot that keeps working after they log out, might feel very similar to users, yet have a significantly different impact on a broker’s bottom line."
+              data-link="https://www.financemagnates.com/institutional-forex/ai-trading-bots-could-drive-up-brokers-market-data-bills-cme-is-already-drawing-the-line/">
+              <span class="card-source">Finance Magnates</span>
+              <span class="card-title">AI Trading Bots Could Drive Up Brokers’ Market Data Bills. CME Is Already Drawing the Line</span>
+              <p class="card-summary">An AI assistant that monitors prices and executes trades while a trader is logged in, and a bot that keeps working after they log out, might feel very similar to users, yet have a significantly different impact on a broker’s bottom line.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Dubai’s DFSA Plans 75% Cut to Dealers’ Base Capital, but Some Brokers Face 60% Fee Hike"
+              data-source="Finance Magnates"
+              data-summary="The Dubai Financial Services Authority (DFSA) has proposed easing capital requirements originally designed for banks. For brokers operating in the Dubai International Financial Centre (DIFC), however, the benefits will depend largely on how they handle client trades."
+              data-link="https://www.financemagnates.com/institutional-forex/regulation/dubais-dfsa-plans-75-cut-to-dealers-base-capital-but-some-brokers-face-60-fee-hike/">
+              <span class="card-source">Finance Magnates</span>
+              <span class="card-title">Dubai’s DFSA Plans 75% Cut to Dealers’ Base Capital, but Some Brokers Face 60% Fee Hike</span>
+              <p class="card-summary">The Dubai Financial Services Authority (DFSA) has proposed easing capital requirements originally designed for banks. For brokers operating in the Dubai International Financial Centre (DIFC), however, the benefits will depend largely on how they handle client trades.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Hong Kong Regulator Orders Brokers to Report Data Breaches Immediately"
+              data-source="LeapRate"
+              data-summary="LeapRate reports: Hong Kong Regulator Orders Brokers to Report Data Breaches Immediately."
+              data-link="https://www.leaprate.com/regulation/hong-kong-regulator-orders-brokers-to-report-data-breaches-immediately/">
+              <span class="card-source">LeapRate</span>
+              <span class="card-title">Hong Kong Regulator Orders Brokers to Report Data Breaches Immediately</span>
+              <p class="card-summary">LeapRate reports: Hong Kong Regulator Orders Brokers to Report Data Breaches Immediately.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+          </div>
+      </section>
+      <section class="section-block" id="ai" style="--section-color:#8B5CF6; --section-color-bg:#F5F3FF;">
+        <div class="section-header">
+          <h2 class="section-title">AI</h2>
+          <span class="section-count">5 articles</span>
+        </div>
+        <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it"
+              data-source="TechCrunch AI"
+              data-summary="Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it Connie Loizos 5:32 PM PST · December 17, 2026 Mira Murati wants to be known for doing what she says she’ll do."
+              data-link="https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it</span>
+              <p class="card-summary">Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it Connie Loizos 5:32 PM PST · December 17, 2026 Mira Murati wants to be known for doing what she says she’ll do.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="India’s deep tech ambitions collide with its VCs’ risk appetite"
+              data-source="TechCrunch AI"
+              data-summary="India’s deep tech ambitions collide with its VCs’ risk appetite Jagmeet Singh 5:02 PM PST · December 17, 2026 Even as India pours billions of dollars into building a homegrown deep tech ecosystem, Silicon Valley retains an edge thanks to its established network of investors with the expertise and appetite"
+              data-link="https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">India’s deep tech ambitions collide with its VCs’ risk appetite</span>
+              <p class="card-summary">India’s deep tech ambitions collide with its VCs’ risk appetite Jagmeet Singh 5:02 PM PST · December 17, 2026 Even as India pours billions of dollars into building a homegrown deep tech ecosystem, Silicon Valley retains an edge thanks to its established network of investors with the expertise and appetite</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Grok offered suicide advice to a man who gambled away his savings, lawsuit says"
+              data-source="TechCrunch AI"
+              data-summary="Grok offered suicide advice to a man who gambled away his savings, lawsuit says Amanda Silberling 2:16 PM PST · December 17, 2026 SpaceXAI is facing a wrongful death lawsuit after its AI chatbot Grok allegedly provided 27-year-old Richard Webb with step-by-step instructions for his suicide, which occurred on May"
+              data-link="https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">Grok offered suicide advice to a man who gambled away his savings, lawsuit says</span>
+              <p class="card-summary">Grok offered suicide advice to a man who gambled away his savings, lawsuit says Amanda Silberling 2:16 PM PST · December 17, 2026 SpaceXAI is facing a wrongful death lawsuit after its AI chatbot Grok allegedly provided 27-year-old Richard Webb with step-by-step instructions for his suicide, which occurred on May</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Mercor acknowledges customers paused projects after security incident"
+              data-source="TechCrunch AI"
+              data-summary="Mercor acknowledges customers paused projects after security incident Jagmeet Singh 12:58 PM PST · December 17, 2026 Days after reports suggested that some of Silicon Valley’s leading AI companies had suspended work with Mercor, the AI data-labeling startup has publicly acknowledged that a security incident prompted some customers to temporarily"
+              data-link="https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">Mercor acknowledges customers paused projects after security incident</span>
+              <p class="card-summary">Mercor acknowledges customers paused projects after security incident Jagmeet Singh 12:58 PM PST · December 17, 2026 Days after reports suggested that some of Silicon Valley’s leading AI companies had suspended work with Mercor, the AI data-labeling startup has publicly acknowledged that a security incident prompted some customers to temporarily</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Lutnick stands by embattled Nvidia CEO Jensen Huang"
+              data-source="TechCrunch AI"
+              data-summary="Lutnick stands by embattled Nvidia CEO Jensen Huang Amanda Silberling 12:52 PM PST · December 17, 2026 United States Secretary of Commerce Howard Lutnick stood by Nvidia CEO Jensen Huang as he testified before the Senate Banking Committee on Thursday."
+              data-link="https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/">
+              <span class="card-source">TechCrunch AI</span>
+              <span class="card-title">Lutnick stands by embattled Nvidia CEO Jensen Huang</span>
+              <p class="card-summary">Lutnick stands by embattled Nvidia CEO Jensen Huang Amanda Silberling 12:52 PM PST · December 17, 2026 United States Secretary of Commerce Howard Lutnick stood by Nvidia CEO Jensen Huang as he testified before the Senate Banking Committee on Thursday.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+      </section>
+      <section class="section-block" id="companies" style="--section-color:#F59E0B; --section-color-bg:#FFFBEB;">
+        <div class="section-header">
+          <h2 class="section-title">Companies</h2>
+          <span class="section-count">5 articles</span>
+        </div>
+        <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Tesla Cybercab crash in Texas comes amid robotaxi expansion"
+              data-source="TechCrunch"
+              data-summary="Tesla Cybercab crash in Texas comes amid robotaxi expansion Kirsten Korosec 2:55 PM PST · December 17, 2026 A self-driving Tesla Cybercab traveling without passengers crashed into a barrier on a stretch of road north of Austin on Tuesday, an incident that comes as the automaker is pushing to ramp"
+              data-link="https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/">
+              <span class="card-source">TechCrunch</span>
+              <span class="card-title">Tesla Cybercab crash in Texas comes amid robotaxi expansion</span>
+              <p class="card-summary">Tesla Cybercab crash in Texas comes amid robotaxi expansion Kirsten Korosec 2:55 PM PST · December 17, 2026 A self-driving Tesla Cybercab traveling without passengers crashed into a barrier on a stretch of road north of Austin on Tuesday, an incident that comes as the automaker is pushing to ramp</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="VW spinoff Scout Motors will build an off-road Audi for the US market"
+              data-source="TechCrunch"
+              data-summary="VW spinoff Scout Motors will build an off-road Audi for the US market Kirsten Korosec 1:03 PM PST · December 17, 2026 Scout Motors, the VW spinoff developing rugged electrified SUVs and trucks for the U.S."
+              data-link="https://techcrunch.com/2026/12/17/vw-spinoff-scout-motors-will-build-an-off-road-audi-for-the-us-market/">
+              <span class="card-source">TechCrunch</span>
+              <span class="card-title">VW spinoff Scout Motors will build an off-road Audi for the US market</span>
+              <p class="card-summary">VW spinoff Scout Motors will build an off-road Audi for the US market Kirsten Korosec 1:03 PM PST · December 17, 2026 Scout Motors, the VW spinoff developing rugged electrified SUVs and trucks for the U.S.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Why This VC Plans His Exit Before He Even Invests"
+              data-source="Crunchbase News"
+              data-summary="Valarian’s $50 million growth round, led by New Enterprise Associates, doubled as an exit for one of its early investors. Navigate Ventures sold its stake and says it made 3.1 times its money over 3.7 years, for a 36% internal rate of return."
+              data-link="https://news.crunchbase.com/venture/navigate-ventures-ivan-nikkhoo-strategy-growth-rounds-interview/">
+              <span class="card-source">Crunchbase News</span>
+              <span class="card-title">Why This VC Plans His Exit Before He Even Invests</span>
+              <p class="card-summary">Valarian’s $50 million growth round, led by New Enterprise Associates, doubled as an exit for one of its early investors. Navigate Ventures sold its stake and says it made 3.1 times its money over 3.7 years, for a 36% internal rate of return.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="New Unicorns Hit A 2026 Low In November As Anthropic’s IPO Took Nearly $1T Off The Leaderboard"
+              data-source="Crunchbase News"
+              data-summary="A total of 23 companies joined The Crunchbase Unicorn Board in November, the fewest in any month so far this year."
+              data-link="https://news.crunchbase.com/startups/new-unicorns-crunchbase-board-valuation-anthropic-ai-deeptech/">
+              <span class="card-source">Crunchbase News</span>
+              <span class="card-title">New Unicorns Hit A 2026 Low In November As Anthropic’s IPO Took Nearly $1T Off The Leaderboard</span>
+              <p class="card-summary">A total of 23 companies joined The Crunchbase Unicorn Board in November, the fewest in any month so far this year.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Halter Corrals $255M For AI-Powered Cattle Collars In Year’s Largest Agtech Deal"
+              data-source="Crunchbase News"
+              data-summary="Funding for agriculture and farming startups is on track to decline for a fifth consecutive year, even with a quarter-billion-dollar round this week for one of the sector’s most heavily funded companies, a startup that makes a tech-enabled tracking collar for cattle."
+              data-link="https://news.crunchbase.com/agtech-foodtech/largest-funding-deals-data-halter-smart-collar-cattle/">
+              <span class="card-source">Crunchbase News</span>
+              <span class="card-title">Halter Corrals $255M For AI-Powered Cattle Collars In Year’s Largest Agtech Deal</span>
+              <p class="card-summary">Funding for agriculture and farming startups is on track to decline for a fifth consecutive year, even with a quarter-billion-dollar round this week for one of the sector’s most heavily funded companies, a startup that makes a tech-enabled tracking collar for cattle.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+      </section>
+      <section class="section-block" id="product" style="--section-color:#EC4899; --section-color-bg:#FDF2F8;">
+        <div class="section-header">
+          <h2 class="section-title">Product</h2>
+          <span class="section-count">5 articles</span>
+        </div>
+        <div class="cards-grid">
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Google Finance lands on iPhone with a dedicated iOS app"
+              data-source="TechCrunch Apps"
+              data-summary="The app lets users track and understand investments, create or modify portfolios, ask finance questions, and more."
+              data-link="https://techcrunch.com/2026/12/17/google-finance-lands-on-iphone-with-a-dedicated-ios-app/">
+              <span class="card-source">TechCrunch Apps</span>
+              <span class="card-title">Google Finance lands on iPhone with a dedicated iOS app</span>
+              <p class="card-summary">The app lets users track and understand investments, create or modify portfolios, ask finance questions, and more.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Lovable now lets you vibe-code native iOS and Android apps"
+              data-source="TechCrunch Apps"
+              data-summary="Lovable now lets you vibe-code native iOS and Android apps Sarah Perez 10:09 AM PST · December 17, 2026 Lovable, the no-code AI builder, announced on Thursday that it now lets users to build and launch native iOS and Android apps, not just web applications."
+              data-link="https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/">
+              <span class="card-source">TechCrunch Apps</span>
+              <span class="card-title">Lovable now lets you vibe-code native iOS and Android apps</span>
+              <p class="card-summary">Lovable now lets you vibe-code native iOS and Android apps Sarah Perez 10:09 AM PST · December 17, 2026 Lovable, the no-code AI builder, announced on Thursday that it now lets users to build and launch native iOS and Android apps, not just web applications.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Claude will now let you trigger tasks and write emails by voice"
+              data-source="TechCrunch Apps"
+              data-summary="Claude will now let you trigger tasks and write emails by voice Ivan Mehta 10:00 AM PST · December 17, 2026 Every company is in a race to release voice-based features and models before the holidays."
+              data-link="https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/">
+              <span class="card-source">TechCrunch Apps</span>
+              <span class="card-title">Claude will now let you trigger tasks and write emails by voice</span>
+              <p class="card-summary">Claude will now let you trigger tasks and write emails by voice Ivan Mehta 10:00 AM PST · December 17, 2026 Every company is in a race to release voice-based features and models before the holidays.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Suno’s new Spin feature lets users remix AI music without writing prompts"
+              data-source="TechCrunch Apps"
+              data-summary="Suno’s new Spin feature lets users remix AI music without writing prompts Ivan Mehta 9:30 AM PST · December 17, 2026 AI music company Suno is known mainly for its prompt-based song creation platform."
+              data-link="https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/">
+              <span class="card-source">TechCrunch Apps</span>
+              <span class="card-title">Suno’s new Spin feature lets users remix AI music without writing prompts</span>
+              <p class="card-summary">Suno’s new Spin feature lets users remix AI music without writing prompts Ivan Mehta 9:30 AM PST · December 17, 2026 AI music company Suno is known mainly for its prompt-based song creation platform.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+            <article class="card" onclick="openArticle(this)" role="button" tabindex="0"
+              data-title="Pool introduces ‘Sign in with Photos’ to give apps smarter access to your camera roll"
+              data-source="TechCrunch Apps"
+              data-summary="TechCrunch Apps reports: Pool introduces ‘Sign in with Photos’ to give apps smarter access to your camera roll."
+              data-link="https://techcrunch.com/2026/12/17/pool-introduces-sign-in-with-photos-to-give-apps-smarter-access-to-your-camera-roll/">
+              <span class="card-source">TechCrunch Apps</span>
+              <span class="card-title">Pool introduces ‘Sign in with Photos’ to give apps smarter access to your camera roll</span>
+              <p class="card-summary">TechCrunch Apps reports: Pool introduces ‘Sign in with Photos’ to give apps smarter access to your camera roll.</p>
+              <span class="card-read-more">Read more →</span>
+            </article>
+          </div>
+      </section>
+      <section class="section-block" id="vocabulary" style="--section-color:#6366F1; --section-color-bg:#EEF2FF;">
+        <div class="section-header">
+          <h2 class="section-title">Vocabulary</h2>
+          <span class="section-count">5 terms today</span>
+        </div>
+        <div class="vocab-grid">
+          
+        <div class="vocab-card">
+          <p class="vocab-label">Term 1 of 5</p>
+          <h3 class="vocab-term">Delta Hedging</h3>
+          <p class="vocab-definition">A technique that keeps an options book market-neutral by continuously adjusting the position in the underlying asset so that small price moves produce zero net P&amp;L. Delta itself (the option&#x27;s sensitivity to the underlying) changes as price moves — requiring constant rebalancing called gamma trading. Market makers delta-hedge to isolate and sell volatility risk (Vega) rather than directional exposure, making it the backbone of systematic options dealing.</p>
+        </div>
+        <div class="vocab-card">
+          <p class="vocab-label">Term 2 of 5</p>
+          <h3 class="vocab-term">Open Interest</h3>
+          <p class="vocab-definition">The total number of outstanding derivative contracts (futures or options) that have not been settled. Rising open interest alongside rising price suggests new money entering long positions — a bullish confirmation. Rising open interest with falling price suggests new short positions — bearish conviction. Declining open interest at any price level suggests existing positions are being closed. OI analysis is standard practice for commodity traders, crypto perp traders, and equity options strategists reading the intensity of market conviction.</p>
+        </div>
+        <div class="vocab-card">
+          <p class="vocab-label">Term 3 of 5</p>
+          <h3 class="vocab-term">Cross-Margining</h3>
+          <p class="vocab-definition">A risk management framework that allows margin offsets between correlated positions across different asset classes or exchanges. Instead of posting full initial margin for each position separately, correlated offsetting positions (e.g., long equity futures and short equity options) share a single margin pool. CCPs like OCC and CME offer cross-margining programmes that can reduce capital requirements by 30–60% for sophisticated portfolios. Post-Archegos, prime brokers tightened cross-margining terms after discovering that concentrated positions disguised as diversified portfolios could unwind catastrophically.</p>
+        </div>
+        <div class="vocab-card">
+          <p class="vocab-label">Term 4 of 5</p>
+          <h3 class="vocab-term">Funding Rate (Crypto)</h3>
+          <p class="vocab-definition">A periodic payment exchanged between long and short holders of perpetual futures contracts to keep the contract price anchored to the spot index. When the perp trades at a premium to spot (bullish sentiment), longs pay shorts; when below spot (bearish), shorts pay longs. Funding rates are a real-time sentiment indicator — annualised rates above 50% signal extreme leverage and precede sharp corrections as overleveraged longs are liquidated. Basis traders simultaneously hold spot long and perp short to harvest funding without directional exposure.</p>
+        </div>
+        <div class="vocab-card">
+          <p class="vocab-label">Term 5 of 5</p>
+          <h3 class="vocab-term">Transaction Cost Analysis (TCA)</h3>
+          <p class="vocab-definition">A quantitative framework for measuring the total cost of executing a trade, covering explicit costs (commission, taxes) and implicit costs (market impact, timing risk, opportunity cost). Implementation Shortfall — the difference between the decision price and average execution price — is the most comprehensive TCA metric. Regulators under MiFID II require investment firms to report on execution quality annually. Sophisticated TCA systems decompose costs by broker, venue, algorithm, and market conditions, enabling continuous improvement in trading desk performance.</p>
+        </div>
+        </div>
+      </section>
+  </main>
+
+  <footer>
+    <p>Auto-generated daily at 8:00 AM IST</p>
+    <p style="margin-top:4px;">Sources: Economic Times · LiveMint · Bloomberg · TechCrunch · Crunchbase · FintechNews.ae · Arabian Business · Reuters · CNBC · CoinDesk · Cointelegraph · Kitco · BullionVault &amp; more</p>
+  </footer>
+
+  <!-- Article Modal -->
+  <div id="article-modal" class="modal-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeArticleModal()" aria-label="Close">&times;</button>
+      <span class="modal-source" id="modal-source"></span>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-divider"></div>
+      <p class="modal-summary" id="modal-summary"></p>
+      <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">
+        Read Full Article &rarr;
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Dynamically pin nav below header and set scroll-margin-top on sections
+    function fixStickyOffsets() {
+      var headerH = document.querySelector('header').offsetHeight;
+      var nav = document.querySelector('nav');
+      nav.style.top = headerH + 'px';
+      var offset = headerH + nav.offsetHeight + 8;
+      document.querySelectorAll('.section-block').forEach(function(el) {
+        el.style.scrollMarginTop = offset + 'px';
+      });
+    }
+    fixStickyOffsets();
+    window.addEventListener('resize', fixStickyOffsets);
+
+    function openArticle(card) {
+      document.getElementById('modal-source').textContent = card.dataset.source;
+      document.getElementById('modal-title').textContent = card.dataset.title;
+      document.getElementById('modal-summary').textContent = card.dataset.summary || 'No summary available.';
+      document.getElementById('modal-link').href = card.dataset.link;
+      document.getElementById('article-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('article-modal')) closeArticleModal();
+    }
+    function closeArticleModal() {
+      document.getElementById('article-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeArticleModal();
+    });
+    document.querySelectorAll('.card').forEach(function(card) {
+      card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openArticle(card); }
+      });
+    });
+  </script>
+
+</body>
+</html>
