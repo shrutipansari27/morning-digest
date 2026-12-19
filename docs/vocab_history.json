@@ -1,11 +1,4 @@
 {
-  "2026-09-19": [
-    "UCITS",
-    "CBDC \u2013 Central Bank Digital Currency",
-    "DORA \u2013 Digital Operational Resilience Act",
-    "Information Ratio (IR)",
-    "Momentum Factor"
-  ],
   "2026-09-20": [
     "Embedded Finance",
     "DORA \u2013 Digital Operational Resilience Act",
@@ -628,5 +621,12 @@
     "Cross-Margining",
     "Funding Rate (Crypto)",
     "Transaction Cost Analysis (TCA)"
+  ],
+  "2026-12-19": [
+    "Information Ratio (IR)",
+    "Collateral Transformation",
+    "Open Interest",
+    "Stress Testing / DFAST",
+    "Impermanent Loss"
   ]
 }
