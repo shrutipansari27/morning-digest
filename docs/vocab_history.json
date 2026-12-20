@@ -1,11 +1,4 @@
 {
-  "2026-09-20": [
-    "Embedded Finance",
-    "DORA \u2013 Digital Operational Resilience Act",
-    "Carry Trade",
-    "Basis Points (bps)",
-    "VWAP / TWAP"
-  ],
   "2026-09-21": [
     "Delta Hedging",
     "Contango vs Backwardation",
@@ -628,5 +621,12 @@
     "Open Interest",
     "Stress Testing / DFAST",
     "Impermanent Loss"
+  ],
+  "2026-12-20": [
+    "Contango vs Backwardation",
+    "Perpetual Futures (Perps)",
+    "MEV \u2013 Maximal Extractable Value",
+    "Prime Brokerage",
+    "Embedded Payments / Super App"
   ]
 }
