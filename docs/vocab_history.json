@@ -1,11 +1,4 @@
 {
-  "2026-09-23": [
-    "T+1 Settlement",
-    "Securities Lending",
-    "DORA \u2013 Digital Operational Resilience Act",
-    "Repo Rate",
-    "Dark Pool"
-  ],
   "2026-09-24": [
     "CCP \u2013 Central Counterparty Clearing",
     "Algorithmic Market Making",
@@ -628,5 +621,12 @@
     "Collateral Transformation",
     "Alpha Decay",
     "Tokenisation of Real-World Assets (RWA)"
+  ],
+  "2026-12-23": [
+    "CCP \u2013 Central Counterparty Clearing",
+    "Payment for Order Flow (PFOF)",
+    "Drawdown",
+    "Embedded Payments / Super App",
+    "AUM \u2013 Assets Under Management"
   ]
 }
