@@ -1,11 +1,4 @@
 {
-  "2026-09-25": [
-    "Carry Trade",
-    "Repo Rate",
-    "Tokenisation of Real-World Assets (RWA)",
-    "Basis Points (bps)",
-    "Regulatory Capital / CET1"
-  ],
   "2026-09-26": [
     "RegTech",
     "Basis Points (bps)",
@@ -628,5 +621,12 @@
     "Alpha Decay",
     "Liquidity Pool (DeFi)",
     "Open Banking / PSD3"
+  ],
+  "2026-12-25": [
+    "Delta Hedging",
+    "Repo / Reverse Repo",
+    "Stress Testing / DFAST",
+    "SWIFT gpi \u2013 Global Payments Innovation",
+    "Impermanent Loss"
   ]
 }
