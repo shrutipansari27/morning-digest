@@ -1,11 +1,4 @@
 {
-  "2026-09-26": [
-    "RegTech",
-    "Basis Points (bps)",
-    "Embedded Payments / Super App",
-    "Cross-Margining",
-    "AUM \u2013 Assets Under Management"
-  ],
   "2026-09-27": [
     "BaaS \u2013 Banking as a Service",
     "Sharpe Ratio",
@@ -628,5 +621,12 @@
     "Stress Testing / DFAST",
     "SWIFT gpi \u2013 Global Payments Innovation",
     "Impermanent Loss"
+  ],
+  "2026-12-26": [
+    "RegTech",
+    "Drawdown",
+    "VWAP / TWAP",
+    "Momentum Factor",
+    "Collateral Management"
   ]
 }
