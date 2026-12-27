@@ -1,11 +1,4 @@
 {
-  "2026-09-27": [
-    "BaaS \u2013 Banking as a Service",
-    "Sharpe Ratio",
-    "Embedded Payments / Super App",
-    "AUM \u2013 Assets Under Management",
-    "Open Banking / PSD3"
-  ],
   "2026-09-28": [
     "UCITS",
     "Contango vs Backwardation",
@@ -628,5 +621,12 @@
     "VWAP / TWAP",
     "Momentum Factor",
     "Collateral Management"
+  ],
+  "2026-12-27": [
+    "Contango vs Backwardation",
+    "Stress Testing / DFAST",
+    "Dark Pool",
+    "Impermanent Loss",
+    "AUM \u2013 Assets Under Management"
   ]
 }
