@@ -1,11 +1,4 @@
 {
-  "2026-09-28": [
-    "UCITS",
-    "Contango vs Backwardation",
-    "Carry Trade",
-    "SWIFT gpi \u2013 Global Payments Innovation",
-    "Funding Rate (Crypto)"
-  ],
   "2026-09-29": [
     "Implied Volatility Surface",
     "Gamma Squeeze",
@@ -628,5 +621,12 @@
     "Dark Pool",
     "Impermanent Loss",
     "AUM \u2013 Assets Under Management"
+  ],
+  "2026-12-28": [
+    "Liquidity Coverage Ratio (LCR)",
+    "Open Interest",
+    "Alpha Decay",
+    "Tokenisation of Real-World Assets (RWA)",
+    "Collateral Management"
   ]
 }
