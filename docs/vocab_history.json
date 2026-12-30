@@ -1,11 +1,4 @@
 {
-  "2026-09-30": [
-    "Collateral Transformation",
-    "BaaS \u2013 Banking as a Service",
-    "RegTech",
-    "Market Microstructure",
-    "Embedded Payments / Super App"
-  ],
   "2026-10-01": [
     "Smart Order Routing (SOR)",
     "MEV \u2013 Maximal Extractable Value",
@@ -628,5 +621,12 @@
     "DORA \u2013 Digital Operational Resilience Act",
     "Alpha Decay",
     "AUM \u2013 Assets Under Management"
+  ],
+  "2026-12-30": [
+    "T+1 Settlement",
+    "Value at Risk (VaR)",
+    "CBDC \u2013 Central Bank Digital Currency",
+    "BaaS \u2013 Banking as a Service",
+    "Embedded Payments / Super App"
   ]
 }
