@@ -1,11 +1,4 @@
 {
-  "2026-10-01": [
-    "Smart Order Routing (SOR)",
-    "MEV \u2013 Maximal Extractable Value",
-    "T+1 Settlement",
-    "Dark Pool",
-    "Momentum Factor"
-  ],
   "2026-10-02": [
     "Contango vs Backwardation",
     "T+1 Settlement",
@@ -628,5 +621,12 @@
     "CBDC \u2013 Central Bank Digital Currency",
     "BaaS \u2013 Banking as a Service",
     "Embedded Payments / Super App"
+  ],
+  "2026-12-31": [
+    "MEV \u2013 Maximal Extractable Value",
+    "ISO 20022",
+    "Open Interest",
+    "Alpha Decay",
+    "Collateral Management"
   ]
 }
