@@ -1,11 +1,4 @@
 {
-  "2026-10-02": [
-    "Contango vs Backwardation",
-    "T+1 Settlement",
-    "Value at Risk (VaR)",
-    "BaaS \u2013 Banking as a Service",
-    "Market Microstructure"
-  ],
   "2026-10-03": [
     "Contango vs Backwardation",
     "Perpetual Futures (Perps)",
@@ -627,6 +620,13 @@
     "ISO 20022",
     "Open Interest",
     "Alpha Decay",
+    "Collateral Management"
+  ],
+  "2027-01-01": [
+    "Contango vs Backwardation",
+    "ISO 20022",
+    "BaaS \u2013 Banking as a Service",
+    "Prime of Prime (PoP)",
     "Collateral Management"
   ]
 }
