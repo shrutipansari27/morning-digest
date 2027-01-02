@@ -1,11 +1,4 @@
 {
-  "2026-10-03": [
-    "Contango vs Backwardation",
-    "Perpetual Futures (Perps)",
-    "DORA \u2013 Digital Operational Resilience Act",
-    "Dark Pool",
-    "Dispersion Trading"
-  ],
   "2026-10-04": [
     "Prime Brokerage",
     "CBDC \u2013 Central Bank Digital Currency",
@@ -626,6 +619,13 @@
     "Contango vs Backwardation",
     "ISO 20022",
     "BaaS \u2013 Banking as a Service",
+    "Prime of Prime (PoP)",
+    "Collateral Management"
+  ],
+  "2027-01-02": [
+    "Implied Volatility Surface",
+    "CCP \u2013 Central Counterparty Clearing",
+    "Gamma Squeeze",
     "Prime of Prime (PoP)",
     "Collateral Management"
   ]
